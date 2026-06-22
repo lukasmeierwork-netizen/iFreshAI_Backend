@@ -4,10 +4,11 @@
   "private": true,
   "description": "EyeFresh.ai backend (Express + Vercel Functions)",
   "scripts": {
-    "dev": "vercel dev",
-    "dev:local": "nodemon --exec tsx src/server.ts",
-    "build": "tsc -p tsconfig.json --noEmit",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "dev": "node init && vercel dev",
+    "dev:local": "node init && nodemon --exec tsx src/server.ts",
+    "build": "node init && tsc -p tsconfig.json --noEmit",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "db:migrate:sight-distance": "tsx scripts/apply-sight-distance-migration.ts"
   },
   "engines": {
     "node": "20.x"
@@ -19,7 +20,9 @@
     "cors": "^2.8.6",
     "dotenv": "^17.2.2",
     "express": "^5.2.1",
-    "openai": "^6.37.0"
+    "node-fetch": "^3.3.2",
+    "openai": "^6.37.0",
+    "postgres": "^3.4.9"
   },
   "devDependencies": {
     "@types/cors": "^2.8.19",
